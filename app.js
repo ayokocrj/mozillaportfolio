@@ -239,4 +239,40 @@
       });
     });
   }
+
+  // 4. Video briefing slide chapter jump & live sync
+  const videoEl = document.getElementById("briefingVideo");
+  const nowPlayingEl = document.getElementById("briefingNowPlaying");
+  const chapterBtns = Array.from(document.querySelectorAll(".chapter-btn"));
+
+  if (videoEl && chapterBtns.length > 0) {
+    const setActiveChapter = (activeBtn) => {
+      chapterBtns.forEach((b) => b.classList.toggle("active", b === activeBtn));
+      if (nowPlayingEl && activeBtn) {
+        const num = String(activeBtn.dataset.slide || "1").padStart(2, "0");
+        nowPlayingEl.textContent = `Slide ${num} / 09 — ${activeBtn.dataset.title || ""}`;
+      }
+    };
+
+    chapterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = parseFloat(btn.dataset.start || "0");
+        videoEl.currentTime = target;
+        setActiveChapter(btn);
+        const p = videoEl.play();
+        if (p && typeof p.catch === "function") p.catch(() => {});
+      });
+    });
+
+    videoEl.addEventListener("timeupdate", () => {
+      const t = videoEl.currentTime + 0.15;
+      let current = chapterBtns[0];
+      for (const btn of chapterBtns) {
+        if (t >= parseFloat(btn.dataset.start || "0")) {
+          current = btn;
+        }
+      }
+      setActiveChapter(current);
+    });
+  }
 })();
