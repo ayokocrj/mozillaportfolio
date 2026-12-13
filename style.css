@@ -141,14 +141,21 @@ code {
 
 /* Hero */
 .hero {
-  padding: 4.5rem 0 3.75rem;
+  padding: 4rem 0 3.75rem;
   border-bottom: 1px solid var(--rule);
 }
 
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.9fr);
+  gap: 2.5rem;
+  align-items: center;
+}
+
 .eyebrow {
-  margin: 0 0 0.75rem;
+  margin: 0 0 1rem;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent);
@@ -156,20 +163,79 @@ code {
 }
 
 .hero h1 {
-  margin: 0 0 1.25rem;
-  font-family: var(--font-serif);
-  font-size: clamp(1.9rem, 3.6vw, 2.75rem);
-  font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  max-width: 24ch;
+  margin: 0 0 1.2rem;
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 3.4vw, 2.7rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
 .lead {
   margin: 0 0 1.85rem;
-  font-size: 1.08rem;
+  font-size: 1.04rem;
   color: var(--muted);
-  max-width: 65ch;
+  max-width: 58ch;
+}
+
+.hero-snapshot {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 1.35rem 1.45rem;
+}
+
+.snapshot-label {
+  margin: 0 0 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.snapshot-metrics {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.snapshot-metrics > div {
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.snapshot-metrics > div:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.snapshot-metrics dt {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.15rem;
+}
+
+.snapshot-metrics dd {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.snapshot-foot {
+  margin: 1rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.78rem;
+  color: var(--muted);
 }
 
 .hero-links {
@@ -221,10 +287,10 @@ code {
 
 .section-head h2 {
   margin: 0 0 0.5rem;
-  font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 2.5vw, 1.95rem);
-  font-weight: 400;
-  letter-spacing: -0.015em;
+  font-family: var(--font-sans);
+  font-size: clamp(1.45rem, 2.3vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
 }
 
 .section-intro {
@@ -520,6 +586,7 @@ th {
 
 /* Responsive */
 @media (max-width: 860px) {
+  .hero-grid,
   .two-col,
   .contact-inner {
     grid-template-columns: 1fr;

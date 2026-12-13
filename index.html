@@ -26,21 +26,41 @@
 
   <main id="main">
     <section id="top" class="hero">
-      <div class="container">
-        <p class="eyebrow">Applied AI Systems Engineer &middot; Independent Researcher</p>
-        <h1>Open-source tools to audit who gets selected, what models actually learn, and where automated decisions fail.</h1>
-        <p class="lead">
-          I build small, reproducible auditing utilities, pre-execution invariant harnesses, and from-scratch verifiers.
-          Every project ships with baselines, confidence intervals, explicit non-claims, and full error disclosure &mdash;
-          no black boxes, no redistributed private data, and no unverified numbers.
-        </p>
-        <div class="hero-links">
-          <a class="btn btn-primary" href="https://github.com/ayokocrj/shortlist-audit" target="_blank" rel="noopener noreferrer">shortlist-audit (MIT)</a>
-          <a class="btn" href="https://github.com/ayokocrj" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a class="btn" href="https://huggingface.co/ayokalabs" target="_blank" rel="noopener noreferrer">Hugging Face</a>
-          <a class="btn" href="https://www.linkedin.com/in/carylobam" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a class="btn" href="mailto:roland.obamngoo@cs.ox.ac.uk">Email</a>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Applied AI Systems Engineer &middot; Independent Researcher</p>
+          <h1>Open-source tools for auditing automated decisions.</h1>
+          <p class="lead">
+            I build small, reproducible utilities to test who gets excluded by shortlists, what compact verifiers
+            actually learn, and where automated rules fail &mdash; always with baselines, confidence intervals,
+            explicit non-claims, and full error disclosure.
+          </p>
+          <div class="hero-links">
+            <a class="btn btn-primary" href="https://github.com/ayokocrj/shortlist-audit" target="_blank" rel="noopener noreferrer">shortlist-audit (MIT)</a>
+            <a class="btn" href="https://github.com/ayokocrj" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn" href="https://huggingface.co/ayokalabs" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+            <a class="btn" href="https://www.linkedin.com/in/carylobam" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="btn" href="mailto:roland.obamngoo@cs.ox.ac.uk">Email</a>
+          </div>
         </div>
+        <aside class="hero-snapshot" aria-label="Latest audit snapshot">
+          <p class="snapshot-label">Latest release &middot; shortlist-audit</p>
+          <dl class="snapshot-metrics">
+            <div>
+              <dt>78 / 100</dt>
+              <dd>voting folds structurally locked without school prestige</dd>
+            </div>
+            <div>
+              <dt>81.6% &rarr; 33.9%</dt>
+              <dd>Ivy League shortlist share after 7-question ablation (<code>F0.5 &minus;0.006</code>, <code>p = 0.73</code>)</dd>
+            </div>
+            <div>
+              <dt>67.5%&ndash;92.5%</dt>
+              <dd>Ivy League share across 60 random non-family placebo drops</dd>
+            </div>
+          </dl>
+          <p class="snapshot-foot">MIT License &middot; Reproducible on pinned commit <code>6fcedcc</code></p>
+        </aside>
       </div>
     </section>
 
