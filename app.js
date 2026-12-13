@@ -1,89 +1,44 @@
 (() => {
   "use strict";
 
-  // 1. Theme toggle (dark studio default, instant light editorial switch)
-  const root = document.documentElement;
-  const themeBtn = document.getElementById("themeToggle");
-  const themeIcon = document.getElementById("themeIcon");
-  const syncThemeIcon = () => {
-    if (!themeIcon) return;
-    themeIcon.innerHTML = root.getAttribute("data-theme") === "light" ? "&#9790;" : "&#9728;";
-  };
-  syncThemeIcon();
-  if (themeBtn) {
-    themeBtn.addEventListener("click", () => {
-      const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
-      root.setAttribute("data-theme", next);
-      syncThemeIcon();
-    });
-  }
-
-  // 2. Smooth scroll-reveal (gracefully immediate if IntersectionObserver unavailable)
-  const reveals = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("is-visible");
-            io.unobserve(e.target);
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -20px 0px" }
-    );
-    reveals.forEach((el) => io.observe(el));
-  } else {
-    reveals.forEach((el) => el.classList.add("is-visible"));
-  }
-
-  // 3. Interactive Composition & Ablation state (exact verified numbers on rule-forest-icaif @ 6fcedcc)
+  // 1. Exact verified numbers from shortlist-audit on rule-forest-icaif @ 6fcedcc
   const MODES = {
     baseline: {
       shareText: "81.6%",
       shareWidth: "81.6%",
-      barClass: "bar-fill fill-coral",
+      barClass: "bar-fill fill-red",
       showPlacebo: false,
       caption:
         "Baseline selects 1,008 Ivy League profiles out of 1,235 picks across 10 repeats (mean 123.5 founders/repeat).",
-      recallIn: "21.0%",
-      recallInWidth: "70%",
-      recallOut: "2.2%",
-      recallOutWidth: "7.3%",
       f05: "0.097",
       pr: "0.103 / 0.080",
+      recall: "21.0% / 2.2%",
       size: "123.5 / rep",
       ci: "Reference run",
     },
     ablated: {
       shareText: "33.9%",
       shareWidth: "33.9%",
-      barClass: "bar-fill fill-emerald",
+      barClass: "bar-fill fill-lime",
       showPlacebo: false,
       caption:
         "Without the 7 school-prestige questions, Ivy League drops from 81.6% to 33.9% (592 / 1,745 picks), near their 31.0% share among winners.",
-      recallIn: "11.0%",
-      recallInWidth: "36.7%",
-      recallOut: "9.4%",
-      recallOutWidth: "31.3%",
       f05: "0.091",
       pr: "0.090 / 0.099",
+      recall: "11.0% / 9.4%",
       size: "174.5 / rep",
       ci: "-0.006 [-0.038, +0.026]",
     },
     placebo: {
       shareText: "67.5% to 92.5%",
       shareWidth: "0%",
-      barClass: "bar-fill fill-coral",
+      barClass: "bar-fill fill-red",
       showPlacebo: true,
       caption:
         "Across 60 random 7-question drops outside school prestige (seed 42), Ivy League stays between 67.5% and 92.5% in every draw; 23/60 lose more F0.5.",
-      recallIn: "— (see baseline)",
-      recallInWidth: "0%",
-      recallOut: "— (see ablation)",
-      recallOutWidth: "0%",
       f05: "0.054–0.113",
       pr: "23/60 < 0.091",
+      recall: "— (not per draw)",
       size: "60 draws",
       ci: "0/60 reach 33.9%",
     },
@@ -93,20 +48,17 @@
   const shareBar = document.getElementById("shareBar");
   const placeboRange = document.getElementById("placeboRange");
   const shareCaption = document.getElementById("shareCaption");
-  const recallInVal = document.getElementById("recallInVal");
-  const recallInBar = document.getElementById("recallInBar");
-  const recallOutVal = document.getElementById("recallOutVal");
-  const recallOutBar = document.getElementById("recallOutBar");
   const kpiF05 = document.getElementById("kpiF05");
   const kpiPR = document.getElementById("kpiPR");
+  const kpiRecall = document.getElementById("kpiRecall");
   const kpiSize = document.getElementById("kpiSize");
   const kpiCI = document.getElementById("kpiCI");
 
-  document.querySelectorAll(".seg-btn").forEach((btn) => {
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       const m = MODES[btn.dataset.mode];
       if (!m) return;
-      document.querySelectorAll(".seg-btn").forEach((b) => {
+      document.querySelectorAll(".tab-btn").forEach((b) => {
         b.classList.toggle("active", b === btn);
         b.setAttribute("aria-selected", b === btn ? "true" : "false");
       });
@@ -115,20 +67,16 @@
       shareBar.style.width = m.shareWidth;
       placeboRange.style.opacity = m.showPlacebo ? "1" : "0";
       shareCaption.textContent = m.caption;
-      recallInVal.textContent = m.recallIn;
-      recallInBar.style.width = m.recallInWidth;
-      recallOutVal.textContent = m.recallOut;
-      recallOutBar.style.width = m.recallOutWidth;
       kpiF05.textContent = m.f05;
       kpiPR.textContent = m.pr;
+      kpiRecall.textContent = m.recall;
       kpiSize.textContent = m.size;
       kpiCI.textContent = m.ci;
     });
   });
 
-  // 4. Exact 100-fold structural lock matrix with same-rule group highlighting
+  // 2. Exact 100-fold lock matrix (78 locked + 22 reachable = 100 verified folds)
   const FOLD_GROUPS = [
-    // Locked (78)
     { n: 8, t: 6, k: 3, count: 23, locked: true },
     { n: 7, t: 5, k: 3, count: 22, locked: true },
     { n: 10, t: 8, k: 3, count: 14, locked: true },
@@ -140,7 +88,6 @@
     { n: 6, t: 5, k: 2, count: 1, locked: true },
     { n: 7, t: 6, k: 2, count: 1, locked: true },
     { n: 12, t: 10, k: 3, count: 1, locked: true },
-    // Reachable (22)
     { n: 11, t: 8, k: 3, count: 7, locked: false },
     { n: 4, t: 3, k: 1, count: 3, locked: false },
     { n: 10, t: 7, k: 3, count: 3, locked: false },
@@ -189,9 +136,9 @@
           });
           const cmp = g.locked ? "<" : ">=";
           const label = g.locked ? "Locked" : "Reachable";
-          const cls = g.locked ? "coral" : "emerald";
+          const cls = g.locked ? "tag-locked" : "tag-open";
           inspectorEl.innerHTML =
-            `<span><strong class="${cls}">${label}</strong> (${g.count} of 100 folds highlighted) &mdash; ` +
+            `<span><strong class="${cls}">${label}</strong> (${g.count} of 100 folds) &mdash; ` +
             `<code>N=${g.n}</code>, <code>T=${g.t}</code>, <code>k=${g.k}</code> prestige q. &rarr; ` +
             `max without prestige = <code>${maxScore} ${cmp} ${g.t}</code></span>`;
         };
@@ -207,7 +154,7 @@
     matrixEl.addEventListener("mouseleave", clearFocus);
   }
 
-  // 5. Interactive CLI reproduction strip
+  // 3. CLI command switcher
   const CLI = {
     composition: {
       cmd:
