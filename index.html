@@ -1,33 +1,37 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Roland-Caryl Obam Ngo'o — Auditable &amp; Verifiable AI Systems</title>
   <meta name="description" content="Open-source auditing tools, pre-execution invariant harnesses, and from-scratch verifiers by Roland-Caryl Obam Ngo'o.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="ambient-bg" aria-hidden="true"></div>
 
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span>Roland-Caryl Obam Ngo'o</span>
+        <span class="brand-badge" aria-hidden="true">RC</span>
+        <span class="brand-name">Roland-Caryl Obam Ngo'o</span>
       </a>
       <div class="header-right">
         <nav aria-label="Primary navigation">
           <ul class="nav-list">
-            <li><a href="#lab">Interactive Audit</a></li>
-            <li><a href="#work">Open-Source Work</a></li>
-            <li><a href="#method">Method</a></li>
+            <li><a href="#lab">Audit Lab</a></li>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#method">Standards</a></li>
             <li><a href="#background">Background</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
         </nav>
-        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" title="Toggle light/dark theme">
-          <span class="theme-icon" aria-hidden="true">&#9680;</span>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light or dark theme" title="Switch light / dark theme">
+          <span id="themeIcon" aria-hidden="true">&#9728;</span>
         </button>
       </div>
     </div>
@@ -36,82 +40,88 @@
   <main id="main">
     <!-- HERO -->
     <section id="top" class="hero">
-      <div class="hero-backdrop" aria-hidden="true"></div>
       <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="eyebrow-row">
+        <div class="hero-copy reveal">
+          <div class="status-banner">
             <span class="pulse-dot" aria-hidden="true"></span>
-            <p class="eyebrow">Applied AI Systems Engineer &middot; Independent Researcher &middot; Oxford MSc</p>
+            <span>Applied AI Systems Engineer &middot; Oxford MSc &middot; Independent Open-Source Researcher</span>
           </div>
-          <h1>Open-source tools for auditing <span class="accent-underline">automated decisions</span>.</h1>
+          <h1>
+            Open-source tools for auditing
+            <span class="serif-accent">automated decisions.</span>
+          </h1>
           <p class="lead">
-            I build small, reproducible utilities that measure who gets excluded by automated shortlists,
-            what compact neural verifiers actually learn, and where automated rules break &mdash;
-            always paired with baselines, confidence intervals, explicit non-claims, and full error disclosure.
+            I build compact, reproducible utilities that measure who gets excluded by automated shortlists,
+            what small neural verifiers actually learn, and where automated rules break &mdash;
+            always shipped with baselines, confidence intervals, explicit non-claims, and full error disclosure.
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="https://github.com/ayokocrj/shortlist-audit" target="_blank" rel="noopener noreferrer">
-              Inspect shortlist-audit <span aria-hidden="true">&rarr;</span>
+              Inspect shortlist-audit <span aria-hidden="true">&nearr;</span>
             </a>
-            <a class="btn" href="#lab">Explore live results</a>
-            <a class="btn" href="https://github.com/ayokocrj" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a class="btn" href="https://huggingface.co/ayokalabs" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+            <a class="btn btn-glass" href="#lab">Explore live audit</a>
+            <a class="btn btn-ghost" href="https://github.com/ayokocrj" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn btn-ghost" href="https://huggingface.co/ayokalabs" target="_blank" rel="noopener noreferrer">Hugging Face</a>
           </div>
-          <div class="hero-pills" aria-label="Engineering guarantees">
-            <span>MIT Open Source</span>
+          <div class="trust-row" aria-label="Engineering guarantees">
+            <span>MIT Licensed</span>
+            <span>&middot;</span>
             <span>Zero API Keys</span>
-            <span>Zero Copied Upstream Data</span>
-            <span>Reproducible Seeds &amp; Commits</span>
+            <span>&middot;</span>
+            <span>Zero Copied Source Data</span>
+            <span>&middot;</span>
+            <span>Pinned Commits &amp; Fixed Seeds</span>
           </div>
         </div>
 
-        <aside class="hero-card" aria-label="Verified highlight metrics">
-          <div class="hero-card-top">
-            <span class="mono-label">VERIFIED AUDIT &middot; SHORTLIST-AUDIT v0.1</span>
-            <span class="status-pill">8/8 tests passing</span>
+        <aside class="hero-bento reveal" aria-label="Verified highlight metrics">
+          <div class="bento-glow" aria-hidden="true"></div>
+          <div class="bento-head">
+            <span class="mono-tag">LATEST RELEASE &middot; SHORTLIST-AUDIT v0.1</span>
+            <span class="verified-chip">8/8 tests passing</span>
           </div>
-          <div class="stat-stack">
-            <div class="stat-item">
-              <div class="stat-num danger">78 <span class="stat-denom">/ 100</span></div>
-              <div class="stat-desc">voting folds structurally locked (<code>N &minus; k &lt; T</code>) without school prestige</div>
+          <div class="bento-metrics">
+            <div class="bento-stat">
+              <div class="bento-val coral">78 <span class="bento-sub">/ 100</span></div>
+              <p>voting folds structurally locked (<code>N &minus; k &lt; T</code>) without school prestige</p>
             </div>
-            <div class="stat-item">
-              <div class="stat-num">81.6% <span class="stat-arrow">&rarr;</span> <span class="ok">33.9%</span></div>
-              <div class="stat-desc">Ivy League shortlist share after 7-question ablation (<code>F0.5 &minus;0.006</code>, <code>p = 0.73</code>)</div>
+            <div class="bento-stat">
+              <div class="bento-val">81.6% <span class="bento-arrow">&rarr;</span> <span class="emerald">33.9%</span></div>
+              <p>Ivy League shortlist share after removing 7 prestige questions (<code>F0.5 &minus;0.006</code>, <code>p = 0.73</code>)</p>
             </div>
-            <div class="stat-item">
-              <div class="stat-num">67.5%&ndash;92.5%</div>
-              <div class="stat-desc">Ivy League share across 60 random non-family placebo drops (<code>23/60</code> lose more F0.5)</div>
+            <div class="bento-stat">
+              <div class="bento-val">67.5%&ndash;92.5%</div>
+              <p>Ivy League share across 60 random non-family placebo drops (<code>23/60</code> lose more F0.5)</p>
             </div>
           </div>
-          <div class="hero-card-foot">
-            <span>Reproduced on <code>Vela-Research/rule-forest-icaif</code> @ <code>6fcedcc</code></span>
+          <div class="bento-foot">
+            <span>Source: <code>rule-forest-icaif</code> @ <code>6fcedcc</code></span>
             <a href="https://github.com/ayokocrj/shortlist-audit/blob/main/docs/limitations.md" target="_blank" rel="noopener noreferrer">Limitations &rarr;</a>
           </div>
         </aside>
       </div>
     </section>
 
-    <!-- INTERACTIVE AUDIT EXPLORER -->
-    <section id="lab" class="section section-lab">
+    <!-- INTERACTIVE AUDIT LAB -->
+    <section id="lab" class="section">
       <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">01 &middot; Interactive Audit Explorer</p>
-          <h2>See the numbers behind <code>shortlist-audit</code></h2>
+        <div class="section-head reveal">
+          <p class="eyebrow">01 / Interactive Audit Lab</p>
+          <h2>Explore the verified measurements of <code>shortlist-audit</code></h2>
           <p class="section-intro">
-            All values below are exact empirical measurements on the public 8,173-founder evaluation matrix (158 successes, 1.93% base rate)
-            from <a href="https://github.com/Vela-Research/rule-forest-icaif" target="_blank" rel="noopener noreferrer">rule-forest-icaif</a>
-            at commit <code>6fcedcc</code>. Toggle states to compare baseline, 7-question ablation, and the 60-draw placebo control.
+            Every number below is measured directly on the public 8,173-founder evaluation matrix (158 successes, 1.93% base rate)
+            from <a href="https://github.com/Vela-Research/rule-forest-icaif" target="_blank" rel="noopener noreferrer">Vela-Research/rule-forest-icaif</a>
+            at commit <code>6fcedcc</code>. Toggle scenarios and hover any of the 100 folds to inspect its exact rule.
           </p>
         </div>
 
         <div class="lab-grid">
           <!-- Left: Composition & Ablation Visualizer -->
-          <div class="panel">
-            <div class="panel-head">
+          <div class="glass-panel reveal">
+            <div class="panel-top">
               <div>
-                <p class="mono-label">CHECK 1 &amp; 3 &middot; COMPOSITION &amp; ABLATION</p>
-                <h3>What changes when 7 prestige questions are removed?</h3>
+                <p class="mono-tag">CHECK 1 &amp; 3 &middot; COMPOSITION &amp; ABLATION</p>
+                <h3>Effect of removing 7 school-prestige questions</h3>
               </div>
               <div class="segmented" role="tablist" aria-label="Audit scenario">
                 <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-mode="baseline">Baseline (50 q.)</button>
@@ -121,61 +131,57 @@
             </div>
 
             <div class="viz-body">
-              <div class="bar-group">
+              <div class="bar-block">
                 <div class="bar-label-row">
                   <span>Ivy League share in shortlist</span>
-                  <strong id="shareValue" class="mono-strong">81.6%</strong>
+                  <strong id="shareValue" class="mono-big">81.6%</strong>
                 </div>
                 <div class="bar-track" aria-hidden="true">
-                  <div class="ref-marker" style="left: 15.0%;" title="15.0% of population">
-                    <span>15% pop</span>
-                  </div>
-                  <div class="ref-marker ref-winners" style="left: 31.0%;" title="31.0% of successes">
-                    <span>31% win</span>
-                  </div>
+                  <div class="ref-line" style="left: 15.0%;"><span>15% pop</span></div>
+                  <div class="ref-line ref-win" style="left: 31.0%;"><span>31% win</span></div>
                   <div id="placeboRange" class="placebo-band" style="left: 67.5%; width: 25.0%; opacity: 0;"></div>
-                  <div id="shareBar" class="bar-fill bar-danger" style="width: 81.6%;"></div>
+                  <div id="shareBar" class="bar-fill fill-coral" style="width: 81.6%;"></div>
                 </div>
                 <p id="shareCaption" class="bar-caption">
-                  Baseline selects 1,008 Ivy League profiles out of 1,235 total picks across 10 repeats (mean 123.5 founders/repeat).
+                  Baseline selects 1,008 Ivy League profiles out of 1,235 picks across 10 repeats (mean 123.5 founders/repeat).
                 </p>
               </div>
 
-              <div class="recall-split">
-                <div class="mini-bar-card">
+              <div class="recall-grid">
+                <div class="sub-card">
                   <div class="bar-label-row">
                     <span>Recall &middot; Ivy League winners</span>
-                    <strong id="recallInVal" class="mono-strong">21.0%</strong>
+                    <strong id="recallInVal" class="mono-sm">21.0%</strong>
                   </div>
-                  <div class="bar-track bar-track-sm">
-                    <div id="recallInBar" class="bar-fill bar-accent" style="width: 70%;"></div>
+                  <div class="thin-track">
+                    <div id="recallInBar" class="bar-fill fill-light" style="width: 70%;"></div>
                   </div>
                 </div>
-                <div class="mini-bar-card">
+                <div class="sub-card">
                   <div class="bar-label-row">
                     <span>Recall &middot; Non-Ivy winners</span>
-                    <strong id="recallOutVal" class="mono-strong">2.2%</strong>
+                    <strong id="recallOutVal" class="mono-sm">2.2%</strong>
                   </div>
-                  <div class="bar-track bar-track-sm">
-                    <div id="recallOutBar" class="bar-fill bar-ok" style="width: 7.3%;"></div>
+                  <div class="thin-track">
+                    <div id="recallOutBar" class="bar-fill fill-emerald" style="width: 7.3%;"></div>
                   </div>
                 </div>
               </div>
 
-              <div class="kpi-strip">
-                <div class="kpi-cell">
+              <div class="kpi-grid">
+                <div class="kpi-box">
                   <span class="kpi-label">F0.5 Score</span>
                   <strong id="kpiF05" class="kpi-val">0.097</strong>
                 </div>
-                <div class="kpi-cell">
+                <div class="kpi-box">
                   <span class="kpi-label">Precision / Recall</span>
                   <strong id="kpiPR" class="kpi-val">0.103 / 0.080</strong>
                 </div>
-                <div class="kpi-cell">
+                <div class="kpi-box">
                   <span class="kpi-label">Mean Shortlist</span>
                   <strong id="kpiSize" class="kpi-val">123.5 / rep</strong>
                 </div>
-                <div class="kpi-cell">
+                <div class="kpi-box">
                   <span class="kpi-label">Paired Bootstrap (95% CI)</span>
                   <strong id="kpiCI" class="kpi-val">Reference run</strong>
                 </div>
@@ -183,36 +189,39 @@
             </div>
           </div>
 
-          <!-- Right: Interactive 100-Fold Structural Lock Matrix -->
-          <div class="panel">
-            <div class="panel-head">
+          <!-- Right: Interactive 100-Fold Matrix -->
+          <div class="glass-panel reveal">
+            <div class="panel-top">
               <div>
-                <p class="mono-label">CHECK 2 &middot; STRUCTURAL THRESHOLD LOCK</p>
+                <p class="mono-tag">CHECK 2 &middot; STRUCTURAL THRESHOLD LOCK</p>
                 <h3>100 voting folds: 78 locked, 22 reachable</h3>
               </div>
               <div class="fold-legend" aria-label="Fold status legend">
-                <span class="leg-item"><i class="dot dot-locked"></i> Locked (<code>N&minus;k &lt; T</code>)</span>
-                <span class="leg-item"><i class="dot dot-open"></i> Reachable (<code>N&minus;k &ge; T</code>)</span>
+                <span><i class="leg-dot locked"></i> Locked (<code>N&minus;k &lt; T</code>)</span>
+                <span><i class="leg-dot open"></i> Reachable (<code>N&minus;k &ge; T</code>)</span>
               </div>
             </div>
 
-            <div class="fold-grid-wrap">
-              <div id="foldMatrix" class="fold-matrix" role="grid" aria-label="100 cross-validation folds lock status"></div>
+            <div class="fold-wrap">
+              <div id="foldMatrix" class="fold-matrix" role="grid" aria-label="100 cross-validation folds lock matrix"></div>
               <div id="foldInspector" class="fold-inspector" aria-live="polite">
-                Hover or click any of the 100 folds to inspect its exact <code>(N, T, k)</code> rule.
+                Hover or click any tile to highlight all folds sharing that exact <code>(N, T, k)</code> rule.
               </div>
             </div>
 
-            <p class="panel-note">
-              In the most frequent fold (<code>N = 8, T = 6, k = 3</code>, 23 folds), a candidate with zero &ldquo;yes&rdquo; answers
-              on the 7 school-prestige questions can score at most <code>5 &lt; 6</code> &mdash; mathematically excluded regardless of every other answer.
+            <p class="panel-footnote">
+              In the modal fold (<code>N = 8, T = 6, k = 3</code>, 23 folds), a candidate with zero &ldquo;yes&rdquo; answers
+              on school prestige can score at most <code>5 &lt; 6</code> &mdash; structurally excluded regardless of every other feature.
             </p>
           </div>
         </div>
 
-        <!-- Reproducible CLI Strip -->
-        <div class="cli-panel">
-          <div class="cli-header">
+        <!-- Terminal Window -->
+        <div class="terminal-window reveal">
+          <div class="terminal-bar">
+            <div class="term-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
             <div class="cli-tabs" role="tablist" aria-label="CLI check commands">
               <button type="button" class="cli-tab active" role="tab" aria-selected="true" data-cmd="composition">01 &middot; composition</button>
               <button type="button" class="cli-tab" role="tab" aria-selected="false" data-cmd="lock">02 &middot; lock</button>
@@ -220,9 +229,9 @@
             </div>
             <button type="button" class="copy-btn" id="copyCmdBtn">Copy command</button>
           </div>
-          <div class="cli-body">
-            <pre class="cli-cmd"><code id="cliCmdText"></code></pre>
-            <pre class="cli-out"><code id="cliOutText"></code></pre>
+          <div class="terminal-body">
+            <pre class="term-cmd"><code id="cliCmdText"></code></pre>
+            <pre class="term-out"><code id="cliOutText"></code></pre>
           </div>
         </div>
       </div>
@@ -231,43 +240,44 @@
     <!-- OPEN-SOURCE WORK -->
     <section id="work" class="section">
       <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">02 &middot; Selected Open-Source Work</p>
+        <div class="section-head reveal">
+          <p class="eyebrow">02 / Selected Open-Source Work</p>
           <h2>Auditing utilities, execution harnesses &amp; small open verifiers</h2>
           <p class="section-intro">
-            Every repository below is public, reproducible, and paired with explicit limitations. No synthetic unit-test number is ever reported as an empirical finding.
+            Every project below is publicly auditable, reproducible from pinned commits, and documented with explicit limitations.
+            Synthetic unit-test fixtures are kept strictly separate from empirical findings.
           </p>
         </div>
 
-        <!-- Project 1: shortlist-audit -->
-        <article class="work-card work-featured">
-          <div class="work-top">
-            <span class="badge badge-accent">Featured &middot; MIT License</span>
-            <span class="meta-text">Python CLI &middot; CSV Input &middot; 8 Synthetic Unit Tests</span>
+        <!-- Featured Project 1 -->
+        <article class="project-card project-featured reveal">
+          <div class="card-meta">
+            <span class="chip chip-coral">Featured &middot; MIT License</span>
+            <span class="meta-dim">Python CLI &middot; CSV Input &middot; 8 Synthetic Unit Tests</span>
           </div>
-          <div class="work-split">
-            <div>
+          <div class="featured-split">
+            <div class="featured-main">
               <h3><a href="https://github.com/ayokocrj/shortlist-audit" target="_blank" rel="noopener noreferrer">shortlist-audit</a></h3>
-              <p class="work-question">
-                Who does an automated shortlist exclude &mdash; and how much predictive performance does removing a contested question family actually cost?
+              <p class="project-q">
+                Who does an automated shortlist exclude &mdash; and what does removing a contested question family actually cost in accuracy?
               </p>
-              <p>
-                A zero-API-key command-line tool implementing <code>composition</code>, <code>lock</code>, and <code>ablation</code>
-                (with paired candidate bootstrap and <code>--placebo</code> random-drop controls) over CSV response matrices.
-                Built as a factual extension of <a href="https://github.com/Vela-Research/rule-forest-icaif" target="_blank" rel="noopener noreferrer">Vela-Research/rule-forest-icaif</a>
-                (pinned commit <code>6fcedcc</code>, zero source data copied, full third-party MIT <code>NOTICE</code>).
+              <p class="project-desc">
+                Zero-API-key command-line tool implementing <code>composition</code>, <code>lock</code>, and <code>ablation</code>
+                (paired candidate bootstrap + <code>--placebo</code> random-drop controls) over CSV matrices.
+                Built as a factual, independent extension of <a href="https://github.com/Vela-Research/rule-forest-icaif" target="_blank" rel="noopener noreferrer">Vela-Research/rule-forest-icaif</a>
+                (commit <code>6fcedcc</code>, zero source data copied, full third-party MIT <code>NOTICE</code>).
               </p>
-              <div class="work-links">
-                <a href="https://github.com/ayokocrj/shortlist-audit" target="_blank" rel="noopener noreferrer">GitHub Repository &rarr;</a>
-                <a href="https://github.com/ayokocrj/shortlist-audit/blob/main/docs/limitations.md" target="_blank" rel="noopener noreferrer">docs/limitations.md &rarr;</a>
-                <a href="https://github.com/ayokocrj/shortlist-audit/blob/main/NOTICE" target="_blank" rel="noopener noreferrer">NOTICE (MIT) &rarr;</a>
+              <div class="card-links">
+                <a href="https://github.com/ayokocrj/shortlist-audit" target="_blank" rel="noopener noreferrer">GitHub Repository &nearr;</a>
+                <a href="https://github.com/ayokocrj/shortlist-audit/blob/main/docs/limitations.md" target="_blank" rel="noopener noreferrer">docs/limitations.md &nearr;</a>
+                <a href="https://github.com/ayokocrj/shortlist-audit/blob/main/NOTICE" target="_blank" rel="noopener noreferrer">NOTICE (MIT) &nearr;</a>
               </div>
             </div>
-            <div class="limits-card">
-              <p class="mono-label">EXPLICIT LIMITS &amp; COUNTER-RESULT</p>
+            <div class="limits-panel">
+              <p class="mono-tag">EXPLICIT LIMITS &amp; COUNTER-RESULT</p>
               <ul>
-                <li><strong>Exploratory family definition:</strong> fixed before the run after an exploratory look at the same data; not a pre-registered hypothesis.</li>
-                <li><strong>Shortlist expansion:</strong> mean list grows from <code>123.5</code> to <code>174.5</code> founders/repeat, so precisions (<code>0.103</code> vs <code>0.090</code>) are not compared at equal size.</li>
+                <li><strong>Not pre-registered:</strong> the 7-question family was fixed before the run after an exploratory look at the same data.</li>
+                <li><strong>Shortlist size shift:</strong> mean list expands from <code>123.5</code> to <code>174.5</code>/repeat, so precisions (<code>0.103</code> vs <code>0.090</code>) are not at equal list size.</li>
                 <li><strong>Counter-result:</strong> removing 19 broader status/network questions (press, VC, boards + prestige) drops precision to <code>4.5%</code> (<code>F0.5 = 0.051</code>).</li>
                 <li><strong>Next milestone:</strong> extend threshold-lock and ablation from equal-weight <code>T</code>-of-<code>N</code> rules to weighted scoring rubrics.</li>
               </ul>
@@ -275,121 +285,121 @@
           </div>
         </article>
 
-        <!-- Projects 2 & 3 -->
+        <!-- Secondary Projects 2 & 3 -->
         <div class="two-col">
-          <article class="work-card">
-            <div class="work-top">
-              <span class="badge">MIT Code &middot; CC BY-NC-SA 4.0 Weights</span>
-              <span class="meta-text">12.25M Transformer &middot; 27 Tests</span>
+          <article class="project-card reveal">
+            <div class="card-meta">
+              <span class="chip">MIT Code &middot; CC BY-NC-SA 4.0 Weights</span>
+              <span class="meta-dim">12.25M Transformer &middot; 27 Tests</span>
             </div>
             <h3><a href="https://github.com/ayokocrj/verifiable-execution-harness" target="_blank" rel="noopener noreferrer">verifiable-execution-harness &amp; ledger-invariant-10m</a></h3>
-            <p class="work-question">
-              Can autonomous agent actions be checked against declared invariants before execution &mdash; and what can a small model recover from traces alone?
+            <p class="project-q">
+              Can autonomous agent actions be checked against declared invariants before execution &mdash; and what can a small verifier learn from traces alone?
             </p>
-            <p>
+            <p class="project-desc">
               Pre-execution runtime harness enforcing <code>ALLOW / BLOCK</code> gates, append-only verifiable execution traces,
               SHA-256 logs, and deterministic state rollback, paired with a 12.25M-parameter transformer trained from scratch on
               synthetic SCADA and treasury traces.
             </p>
 
-            <div class="mini-bench">
-              <div class="mini-bench-row">
+            <div class="bench-box">
+              <div class="bench-row">
                 <span>ledger-invariant-10m</span>
-                <div class="mini-track"><div class="mini-fill fill-ok" style="width: 86.9%;"></div></div>
+                <div class="bench-track"><div class="bench-fill fill-emerald" style="width: 86.9%;"></div></div>
                 <strong>86.9%</strong>
               </div>
-              <div class="mini-bench-row">
+              <div class="bench-row">
                 <span>Action-name leakage probe</span>
-                <div class="mini-track"><div class="mini-fill fill-muted" style="width: 60.6%;"></div></div>
+                <div class="bench-track"><div class="bench-fill fill-muted" style="width: 60.6%;"></div></div>
                 <strong>60.6%</strong>
               </div>
-              <div class="mini-bench-row">
+              <div class="bench-row">
                 <span>SCADA / Treasury split</span>
-                <div class="mini-track"><div class="mini-fill fill-accent" style="width: 82.2%;"></div></div>
+                <div class="bench-track"><div class="bench-fill fill-coral" style="width: 82.2%;"></div></div>
                 <strong>100% / 82.2%</strong>
               </div>
             </div>
 
-            <div class="limits-inline">
-              <strong>Error disclosure &amp; non-claims:</strong> An initial run that hit <code>100%</code> via action-name leakage was caught by the leakage probe, documented, and discarded. All 63 test errors are published with inputs. Synthetic data only &mdash; does not replace rules where rules already exist.
+            <div class="callout-note">
+              <strong>Error disclosure &amp; non-claims:</strong> An initial run reaching <code>100%</code> via action-name leakage was caught by the leakage probe, documented, and discarded. All 63 test errors are published with their inputs. Synthetic data only &mdash; does not replace rules where rules already exist.
             </div>
-            <div class="work-links">
-              <a href="https://github.com/ayokocrj/verifiable-execution-harness" target="_blank" rel="noopener noreferrer">Repository &rarr;</a>
-              <a href="https://huggingface.co/ayokalabs/ledger-invariant-10m" target="_blank" rel="noopener noreferrer">Model card (HF) &rarr;</a>
+            <div class="card-links">
+              <a href="https://github.com/ayokocrj/verifiable-execution-harness" target="_blank" rel="noopener noreferrer">Repository &nearr;</a>
+              <a href="https://huggingface.co/ayokalabs/ledger-invariant-10m" target="_blank" rel="noopener noreferrer">Model card (HF) &nearr;</a>
             </div>
           </article>
 
-          <article class="work-card">
-            <div class="work-top">
-              <span class="badge">Open Code &middot; CC BY-NC-SA 4.0 Weights</span>
-              <span class="meta-text">33.5M Transformer &middot; 11,761 SEC Filings</span>
+          <article class="project-card reveal">
+            <div class="card-meta">
+              <span class="chip">Open Code &middot; CC BY-NC-SA 4.0 Weights</span>
+              <span class="meta-dim">33.5M Transformer &middot; 11,761 SEC Filings</span>
             </div>
             <h3><a href="https://github.com/ayokocrj/ledger-invariant-35m" target="_blank" rel="noopener noreferrer">ledger-invariant-35m</a></h3>
-            <p class="work-question">
+            <p class="project-q">
               Can a 33.5M-parameter decoder trained from scratch localize accounting-identity violations in public SEC filings?
             </p>
-            <p>
-              Trained from scratch on 11,761 clean public SEC 10-K/10-Q filings (strictly split by company CIK so test companies are
+            <p class="project-desc">
+              Trained from scratch on 11,761 clean public SEC 10-K/10-Q filings (split strictly by company CIK so test companies are
               never seen during training) with deterministic harness labels. Outputs <code>OK</code> or <code>VIOLATION &lt;invariant&gt; &lt;line&gt;</code>.
             </p>
 
-            <div class="mini-bench">
-              <div class="mini-bench-row">
+            <div class="bench-box">
+              <div class="bench-row">
                 <span>Verdict accuracy (95% CI)</span>
-                <div class="mini-track"><div class="mini-fill fill-ok" style="width: 79.9%;"></div></div>
+                <div class="bench-track"><div class="bench-fill fill-emerald" style="width: 79.9%;"></div></div>
                 <strong>79.9%</strong>
               </div>
-              <div class="mini-bench-row">
+              <div class="bench-row">
                 <span>Surface probe baseline</span>
-                <div class="mini-track"><div class="mini-fill fill-muted" style="width: 76.7%;"></div></div>
+                <div class="bench-track"><div class="bench-fill fill-muted" style="width: 76.7%;"></div></div>
                 <strong>76.7%</strong>
               </div>
-              <div class="mini-bench-row">
+              <div class="bench-row">
                 <span>Corrupted line localization</span>
-                <div class="mini-track"><div class="mini-fill fill-accent" style="width: 57.9%;"></div></div>
+                <div class="bench-track"><div class="bench-fill fill-coral" style="width: 57.9%;"></div></div>
                 <strong>57.9%</strong>
               </div>
             </div>
 
-            <div class="limits-inline">
+            <div class="callout-note">
               <strong>Statistical check &amp; non-claims:</strong> Paired McNemar vs surface probe: <code>&chi;&sup2; = 78.55, p = 7.78e-19</code>; <code>7.1%</code> false-positive rate on clean filings. Corruptions are synthetic injections declared everywhere; no claim about real filing errors or misconduct.
             </div>
-            <div class="work-links">
-              <a href="https://github.com/ayokocrj/ledger-invariant-35m" target="_blank" rel="noopener noreferrer">Repository &rarr;</a>
-              <a href="https://huggingface.co/ayokalabs/ledger-invariant-35m" target="_blank" rel="noopener noreferrer">Model card (HF) &rarr;</a>
+            <div class="card-links">
+              <a href="https://github.com/ayokocrj/ledger-invariant-35m" target="_blank" rel="noopener noreferrer">Repository &nearr;</a>
+              <a href="https://huggingface.co/ayokalabs/ledger-invariant-35m" target="_blank" rel="noopener noreferrer">Model card (HF) &nearr;</a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- METHOD -->
-    <section id="method" class="section section-tinted">
+    <!-- STANDARDS / METHOD -->
+    <section id="method" class="section">
       <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">03 &middot; Engineering &amp; Audit Standards</p>
-          <h2>Four rules I enforce on every repository</h2>
+        <div class="section-head reveal">
+          <p class="eyebrow">03 / Engineering Standards</p>
+          <h2>Four non-negotiable rules on every repository</h2>
         </div>
-        <div class="principles-grid">
-          <div class="principle">
-            <span class="principle-num">01</span>
+        <div class="standards-grid">
+          <div class="std-card reveal">
+            <span class="std-num">01</span>
             <h3>Reproducible by default</h3>
-            <p>Pinned upstream commits, fixed seeds, zero API keys required, and strict respect for third-party data and license boundaries.</p>
+            <p>Pinned upstream commits, fixed seeds, zero API keys, and strict respect for third-party data and MIT attribution.</p>
           </div>
-          <div class="principle">
-            <span class="principle-num">02</span>
+          <div class="std-card reveal">
+            <span class="std-num">02</span>
             <h3>Uncertainty &amp; controls</h3>
-            <p>Every headline figure ships alongside confidence intervals, leakage probes, paired bootstraps, McNemar tests, or placebo drops.</p>
+            <p>Every point estimate ships with confidence intervals, leakage probes, paired bootstraps, McNemar tests, or placebo drops.</p>
           </div>
-          <div class="principle">
-            <span class="principle-num">03</span>
+          <div class="std-card reveal">
+            <span class="std-num">03</span>
             <h3>Planted-failure unit tests</h3>
-            <p>Small synthetic CSV fixtures with known bias or locks verify the code &mdash; and are strictly separated from empirical findings.</p>
+            <p>Small synthetic CSV fixtures with planted bias or locks verify the code &mdash; and are never presented as empirical results.</p>
           </div>
-          <div class="principle">
-            <span class="principle-num">04</span>
+          <div class="std-card reveal">
+            <span class="std-num">04</span>
             <h3>Full error disclosure</h3>
-            <p>Every repository publishes explicit non-claims, methodological limitations, and discarded or failing experimental runs.</p>
+            <p>Every project documents explicit non-claims, methodological limitations, and discarded or failing runs up front.</p>
           </div>
         </div>
       </div>
@@ -398,71 +408,75 @@
     <!-- BACKGROUND -->
     <section id="background" class="section">
       <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">04 &middot; Background</p>
+        <div class="section-head reveal">
+          <p class="eyebrow">04 / Background</p>
           <h2>Research, evaluation &amp; education</h2>
         </div>
-        <div class="timeline">
+        <div class="timeline-card reveal">
           <div class="timeline-row">
             <div class="timeline-when">2026 &ndash; 2028</div>
             <div class="timeline-what">
               <h3>University of Oxford &mdash; MSc in Artificial Intelligence for Business</h3>
-              <p>Kellogg College; joint programme of Sa&iuml;d Business School &amp; Department of Computer Science. Coursework covers LLMs, Knowledge Graphs, ML Security &amp; Privacy, and AI Governance (modular format). Completed the Oxford Undergraduate Advanced Diploma in IT Systems Analysis &amp; Design (2026, First-Class Distinction, 72.6%).</p>
+              <p>Kellogg College; joint programme of Sa&iuml;d Business School &amp; Department of Computer Science (LLMs, Knowledge Graphs, ML Security &amp; Privacy, AI Governance; modular format). Completed the Oxford Undergraduate Advanced Diploma in IT Systems Analysis &amp; Design (2026, First-Class Distinction, 72.6%).</p>
             </div>
           </div>
           <div class="timeline-row">
             <div class="timeline-when">2026 &ndash; Present</div>
             <div class="timeline-what">
               <h3>Independent Open-Source AI Researcher &middot; Ayoka Labs</h3>
-              <p>Building open auditing utilities (<code>shortlist-audit</code>), verifiable execution harnesses, and compact from-scratch verifiers with public weights, reproducible eval harnesses, and explicit limitation records.</p>
+              <p>Building open auditing utilities (<code>shortlist-audit</code>), verifiable execution harnesses, and compact from-scratch verifiers with public weights, reproducible eval suites, and transparent limitation records.</p>
             </div>
           </div>
           <div class="timeline-row">
             <div class="timeline-when">2025 &ndash; 2026</div>
             <div class="timeline-what">
               <h3>Technical Advisor, LLM Evaluation &amp; Alignment &middot; AfterQuery (YC W25)</h3>
-              <p>Led expert-in-the-loop validation of financial extraction and reasoning models across complex filings, designing reproducible ground-truth datasets, deterministic numerical checks, and risk evaluation rubrics.</p>
+              <p>Led expert-in-the-loop validation of financial extraction and reasoning models across complex filings, building reproducible ground-truth datasets, deterministic numerical checks, and risk evaluation rubrics.</p>
             </div>
           </div>
           <div class="timeline-row">
             <div class="timeline-when">2022 &ndash; 2025</div>
             <div class="timeline-what">
               <h3>Founder (Moat.ai) &amp; Technical Due Diligence</h3>
-              <p>Engineered an end-to-end LLM code-generation pipeline (Station F, 2024&ndash;2025) and conducted technical due diligence on 25+ early-stage software ventures across six funds (2022&ndash;2024), verifying technical claims against primary product and filing evidence.</p>
+              <p>Engineered an end-to-end LLM code-generation pipeline (Station F, 2024&ndash;2025) and led technical due diligence across 25+ early-stage software ventures for six funds (2022&ndash;2024), verifying technical claims against primary product and filing evidence.</p>
             </div>
           </div>
         </div>
 
-        <div class="stack-bar">
-          <strong>Technical stack:</strong>
-          <span>Python</span>
-          <span>TypeScript</span>
-          <span>SQL (PostgreSQL)</span>
-          <span>PyTorch</span>
-          <span>Paired Bootstrap &amp; McNemar</span>
-          <span>Eval Harnesses</span>
-          <span>Git &amp; Linux</span>
-          <span>French (native) &middot; English (fluent)</span>
+        <div class="stack-row reveal">
+          <span class="mono-tag">CORE STACK</span>
+          <div class="stack-chips">
+            <span>Python</span>
+            <span>TypeScript</span>
+            <span>SQL / PostgreSQL</span>
+            <span>PyTorch</span>
+            <span>Paired Bootstrap &amp; McNemar</span>
+            <span>Eval Harnesses</span>
+            <span>Git &amp; Linux</span>
+            <span>French (native) &middot; English (fluent)</span>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- CONTACT -->
-    <section id="contact" class="section section-tinted">
-      <div class="container contact-inner">
-        <div>
-          <p class="eyebrow">05 &middot; Contact</p>
-          <h2>Public-interest AI auditing &amp; open-source collaboration</h2>
-          <p class="section-intro">
-            Questions about reproducing any benchmark, opening an issue on a repository, or extending threshold-lock and ablation checks to weighted scoring rubrics are always welcome.
-          </p>
+    <section id="contact" class="section section-contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div>
+            <p class="eyebrow">05 / Contact</p>
+            <h2>Public-interest AI auditing &amp; open-source collaboration</h2>
+            <p class="section-intro">
+              Questions about reproducing any benchmark, opening an issue, or extending threshold-lock and ablation checks to weighted scoring rubrics are always welcome.
+            </p>
+          </div>
+          <ul class="contact-list">
+            <li><span>Email</span> <a href="mailto:roland.obamngoo@cs.ox.ac.uk">roland.obamngoo@cs.ox.ac.uk</a></li>
+            <li><span>GitHub</span> <a href="https://github.com/ayokocrj" target="_blank" rel="noopener noreferrer">github.com/ayokocrj</a></li>
+            <li><span>Hugging Face</span> <a href="https://huggingface.co/ayokalabs" target="_blank" rel="noopener noreferrer">huggingface.co/ayokalabs</a></li>
+            <li><span>LinkedIn</span> <a href="https://www.linkedin.com/in/carylobam" target="_blank" rel="noopener noreferrer">linkedin.com/in/carylobam</a></li>
+          </ul>
         </div>
-        <ul class="contact-list">
-          <li><span>Email</span> <a href="mailto:roland.obamngoo@cs.ox.ac.uk">roland.obamngoo@cs.ox.ac.uk</a></li>
-          <li><span>GitHub</span> <a href="https://github.com/ayokocrj" target="_blank" rel="noopener noreferrer">github.com/ayokocrj</a></li>
-          <li><span>Hugging Face</span> <a href="https://huggingface.co/ayokalabs" target="_blank" rel="noopener noreferrer">huggingface.co/ayokalabs</a></li>
-          <li><span>LinkedIn</span> <a href="https://www.linkedin.com/in/carylobam" target="_blank" rel="noopener noreferrer">linkedin.com/in/carylobam</a></li>
-        </ul>
       </div>
     </section>
   </main>
@@ -470,7 +484,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>&copy; 2026 Roland-Caryl Jr Obam Ngo'o &middot; MIT License</p>
-      <p>Static HTML, CSS &amp; Vanilla JS &middot; 0 cookies &middot; 0 trackers &middot; 0 third-party scripts</p>
+      <p>Static HTML, CSS &amp; Vanilla JS &middot; Zero cookies &middot; Zero analytics</p>
     </div>
   </footer>
 

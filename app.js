@@ -1,26 +1,51 @@
 (() => {
   "use strict";
 
-  // 1. Theme toggle (zero cookies, zero storage)
+  // 1. Theme toggle (dark studio default, instant light editorial switch)
   const root = document.documentElement;
   const themeBtn = document.getElementById("themeToggle");
+  const themeIcon = document.getElementById("themeIcon");
+  const syncThemeIcon = () => {
+    if (!themeIcon) return;
+    themeIcon.innerHTML = root.getAttribute("data-theme") === "light" ? "&#9790;" : "&#9728;";
+  };
+  syncThemeIcon();
   if (themeBtn) {
     themeBtn.addEventListener("click", () => {
-      const darkMedia = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      const current = root.getAttribute("data-theme") || (darkMedia ? "dark" : "light");
-      root.setAttribute("data-theme", current === "dark" ? "light" : "dark");
+      const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      root.setAttribute("data-theme", next);
+      syncThemeIcon();
     });
   }
 
-  // 2. Interactive Composition & Ablation state (exact verified numbers on rule-forest-icaif @ 6fcedcc)
+  // 2. Smooth scroll-reveal (gracefully immediate if IntersectionObserver unavailable)
+  const reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-visible");
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -20px 0px" }
+    );
+    reveals.forEach((el) => io.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add("is-visible"));
+  }
+
+  // 3. Interactive Composition & Ablation state (exact verified numbers on rule-forest-icaif @ 6fcedcc)
   const MODES = {
     baseline: {
       shareText: "81.6%",
       shareWidth: "81.6%",
-      barClass: "bar-fill bar-danger",
+      barClass: "bar-fill fill-coral",
       showPlacebo: false,
       caption:
-        "Baseline selects 1,008 Ivy League profiles out of 1,235 total picks across 10 repeats (mean 123.5 founders/repeat).",
+        "Baseline selects 1,008 Ivy League profiles out of 1,235 picks across 10 repeats (mean 123.5 founders/repeat).",
       recallIn: "21.0%",
       recallInWidth: "70%",
       recallOut: "2.2%",
@@ -33,7 +58,7 @@
     ablated: {
       shareText: "33.9%",
       shareWidth: "33.9%",
-      barClass: "bar-fill bar-ok",
+      barClass: "bar-fill fill-emerald",
       showPlacebo: false,
       caption:
         "Without the 7 school-prestige questions, Ivy League drops from 81.6% to 33.9% (592 / 1,745 picks), near their 31.0% share among winners.",
@@ -49,7 +74,7 @@
     placebo: {
       shareText: "67.5% to 92.5%",
       shareWidth: "0%",
-      barClass: "bar-fill bar-danger",
+      barClass: "bar-fill fill-coral",
       showPlacebo: true,
       caption:
         "Across 60 random 7-question drops outside school prestige (seed 42), Ivy League stays between 67.5% and 92.5% in every draw; 23/60 lose more F0.5.",
@@ -101,7 +126,7 @@
     });
   });
 
-  // 3. Exact 100-fold structural lock matrix (78 locked + 22 reachable = 100 exact verified folds)
+  // 4. Exact 100-fold structural lock matrix with same-rule group highlighting
   const FOLD_GROUPS = [
     // Locked (78)
     { n: 8, t: 6, k: 3, count: 23, locked: true },
@@ -133,11 +158,21 @@
   if (matrixEl && inspectorEl) {
     let idx = 0;
     const cells = [];
+    const clearFocus = () => {
+      matrixEl.classList.remove("has-focus");
+      cells.forEach((el) => {
+        el.classList.remove("same-rule");
+        el.classList.remove("is-selected");
+      });
+    };
+
     FOLD_GROUPS.forEach((g) => {
+      const ruleKey = `${g.n}-${g.t}-${g.k}`;
       for (let c = 0; c < g.count; c++) {
         idx += 1;
         const cell = document.createElement("button");
         cell.type = "button";
+        cell.dataset.rule = ruleKey;
         cell.className = "fold-cell " + (g.locked ? "locked" : "open");
         const maxScore = g.n - g.k;
         const status = g.locked ? "LOCKED" : "REACHABLE";
@@ -145,26 +180,34 @@
           "aria-label",
           `Fold ${idx}: N=${g.n}, T=${g.t}, k=${g.k} prestige questions, max without prestige=${maxScore}, ${status}`
         );
-        const showDetail = () => {
-          cells.forEach((el) => el.classList.remove("is-selected"));
-          cell.classList.add("is-selected");
+
+        const focusRule = () => {
+          matrixEl.classList.add("has-focus");
+          cells.forEach((el) => {
+            el.classList.toggle("same-rule", el.dataset.rule === ruleKey);
+            el.classList.toggle("is-selected", el === cell);
+          });
           const cmp = g.locked ? "<" : ">=";
           const label = g.locked ? "Locked" : "Reachable";
+          const cls = g.locked ? "coral" : "emerald";
           inspectorEl.innerHTML =
-            `<span><strong>${label}</strong> (${g.count} of 100 folds have this rule) &mdash; ` +
+            `<span><strong class="${cls}">${label}</strong> (${g.count} of 100 folds highlighted) &mdash; ` +
             `<code>N=${g.n}</code>, <code>T=${g.t}</code>, <code>k=${g.k}</code> prestige q. &rarr; ` +
             `max without prestige = <code>${maxScore} ${cmp} ${g.t}</code></span>`;
         };
-        cell.addEventListener("mouseenter", showDetail);
-        cell.addEventListener("focus", showDetail);
-        cell.addEventListener("click", showDetail);
+
+        cell.addEventListener("mouseenter", focusRule);
+        cell.addEventListener("focus", focusRule);
+        cell.addEventListener("click", focusRule);
         cells.push(cell);
         matrixEl.appendChild(cell);
       }
     });
+
+    matrixEl.addEventListener("mouseleave", clearFocus);
   }
 
-  // 4. Interactive CLI reproduction strip
+  // 5. Interactive CLI reproduction strip
   const CLI = {
     composition: {
       cmd:
