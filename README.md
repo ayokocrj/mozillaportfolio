@@ -1,5 +1,6 @@
-# ayokocrj.github.io
+# mozillaportfolio
 
 Personal open-source portfolio of Roland-Caryl Jr Obam Ngo'o — auditable AI systems, verifiable execution harnesses, and reproducible model evaluations.
 
-Hosted as a static GitHub Pages site (`index.html` + `style.css`, zero cookies, zero trackers, zero third-party scripts).
+- Live site (GitHub Pages): https://ayokocrj.github.io/mozillaportfolio/
+- Stack: Static HTML, CSS, and zero-dependency vanilla JS (zero cookies, zero trackers, zero third-party scripts).
