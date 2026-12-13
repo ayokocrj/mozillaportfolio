@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roland-Caryl Obam Ngo'o — Auditable &amp; Verifiable AI Systems</title>
+  <meta name="description" content="Open-source auditing tools, pre-execution invariant harnesses, and from-scratch verifiers by Roland-Caryl Obam Ngo'o.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">Roland-Caryl Obam Ngo'o</a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#work">Work</a></li>
+          <li><a href="#method">Method</a></li>
+          <li><a href="#background">Background</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero">
+      <div class="container">
+        <p class="eyebrow">Applied AI Systems Engineer &middot; Independent Researcher</p>
+        <h1>Open-source tools to audit who gets selected, what models actually learn, and where automated decisions fail.</h1>
+        <p class="lead">
+          I build small, reproducible auditing utilities, pre-execution invariant harnesses, and from-scratch verifiers.
+          Every project ships with baselines, confidence intervals, explicit non-claims, and full error disclosure &mdash;
+          no black boxes, no redistributed private data, and no unverified numbers.
+        </p>
+        <div class="hero-links">
+          <a class="btn btn-primary" href="https://github.com/ayokocrj/shortlist-audit" target="_blank" rel="noopener noreferrer">shortlist-audit (MIT)</a>
+          <a class="btn" href="https://github.com/ayokocrj" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="btn" href="https://huggingface.co/ayokalabs" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+          <a class="btn" href="https://www.linkedin.com/in/carylobam" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="btn" href="mailto:roland.obamngoo@cs.ox.ac.uk">Email</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Public Open-Source Work</p>
+          <h2>Reproducible tools &amp; open models</h2>
+          <p class="section-intro">
+            Every figure below is taken directly from the linked repository or model card. Synthetic unit tests are kept strictly separate from empirical results.
+          </p>
+        </div>
+
+        <!-- Project 1: shortlist-audit -->
+        <article class="project-card featured">
+          <div class="project-meta">
+            <span class="badge badge-accent">Featured &middot; MIT License</span>
+            <span class="meta-text">Python CLI &middot; CSV Auditing &middot; Paired Bootstrap</span>
+          </div>
+          <h3><a href="https://github.com/ayokocrj/shortlist-audit" target="_blank" rel="noopener noreferrer">shortlist-audit</a></h3>
+          <p class="project-question">
+            Who does an automated shortlist exclude &mdash; and does removing a contested question family actually hurt accuracy?
+          </p>
+          <p>
+            A command-line auditing tool implementing three checks on binary response matrices (<code>questions &times; candidates</code>),
+            labels, and predictions read from CSV: group <strong>composition</strong> (population, winners, shortlist, and per-group recall),
+            structural threshold <strong>lock</strong> (<code>N - k &lt; T</code> across voting folds), and question-family <strong>ablation</strong>
+            with a paired candidate bootstrap and a <code>--placebo K</code> random-drop control. Built as a factual, independent extension of
+            <a href="https://github.com/Vela-Research/rule-forest-icaif" target="_blank" rel="noopener noreferrer">Vela-Research/rule-forest-icaif</a>
+            (pinned commit <code>6fcedcc</code>; zero source data copied).
+          </p>
+
+          <div class="table-wrap" role="region" aria-label="Verified results for shortlist-audit">
+            <table>
+              <thead>
+                <tr>
+                  <th>Check (8,173 founders, 158 successes)</th>
+                  <th>Verified measurement</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Published Rule Forest baseline</td>
+                  <td><code>P = 0.103</code>, <code>R = 0.080</code>, <code>F0.5 = 0.097</code> (mean 123.5/repeat)</td>
+                </tr>
+                <tr>
+                  <td>Group composition (Ivy League)</td>
+                  <td><code>15.0%</code> population &rarr; <code>31.0%</code> successes &rarr; <strong><code>81.6%</code> shortlist</strong> (recall <code>21.0%</code> vs <code>2.2%</code>)</td>
+                </tr>
+                <tr>
+                  <td>Threshold lock (7 school-prestige questions)</td>
+                  <td><strong><code>78 / 100</code> folds locked</strong> (<code>N - k &lt; T</code>); <code>22 / 100</code> reachable without the family</td>
+                </tr>
+                <tr>
+                  <td>Ablation (without 7 school-prestige questions)</td>
+                  <td><code>F0.5 = 0.091</code>, gap <strong><code>-0.006 [-0.038, +0.026]</code></strong> (<code>p = 0.73</code>); Ivy League <strong><code>33.9%</code></strong> (recall <code>11.0%</code> vs <code>9.4%</code>)</td>
+                </tr>
+                <tr>
+                  <td>Placebo (<code>--placebo 60</code>, seed 42)</td>
+                  <td>Ivy League stays <strong><code>67.5%–92.5%</code></strong> across all 60 random 7-question drops; <code>23 / 60</code> lose more F0.5</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="limits-box">
+            <strong>Explicit limits &amp; non-claims:</strong>
+            The 7-question family was fixed before the run after an exploratory look at the same data (not a pre-registered hypothesis).
+            Mean shortlist size expands from 123.5 to 174.5 founders/repeat, so precisions (<code>0.103</code> vs <code>0.090</code>) are not at equal list size.
+            Removing 19 broader status/network questions drops precision to <code>4.5%</code> (<code>F0.5 = 0.051</code>).
+            v0.1 covers equal-weight <code>T</code>-of-<code>N</code> votes; weighted rubrics are the next milestone.
+          </div>
+
+          <div class="card-links">
+            <a href="https://github.com/ayokocrj/shortlist-audit" target="_blank" rel="noopener noreferrer">Repository &rarr;</a>
+            <a href="https://github.com/ayokocrj/shortlist-audit/blob/main/docs/limitations.md" target="_blank" rel="noopener noreferrer">Methodological limitations &rarr;</a>
+            <a href="https://github.com/ayokocrj/shortlist-audit/blob/main/NOTICE" target="_blank" rel="noopener noreferrer">MIT attribution (NOTICE) &rarr;</a>
+          </div>
+        </article>
+
+        <div class="two-col">
+          <!-- Project 2: verifiable-execution-harness + ledger-invariant-10m -->
+          <article class="project-card">
+            <div class="project-meta">
+              <span class="badge">MIT Code &middot; CC BY-NC-SA 4.0 Weights</span>
+              <span class="meta-text">Agent Safety &middot; 12.25M Transformer</span>
+            </div>
+            <h3><a href="https://github.com/ayokocrj/verifiable-execution-harness" target="_blank" rel="noopener noreferrer">verifiable-execution-harness &amp; ledger-invariant-10m</a></h3>
+            <p class="project-question">
+              Can autonomous agent actions be checked against declared invariants before execution &mdash; and how much can a small verifier learn from traces alone?
+            </p>
+            <p>
+              Pre-execution runtime harness enforcing <code>ALLOW / BLOCK</code> gates, append-only verifiable execution traces,
+              SHA-256 logs, and deterministic state rollback (27 unit tests), paired with a 12.25M-parameter transformer trained
+              from scratch on synthetic traces across SCADA and treasury domains.
+            </p>
+            <ul class="metrics-list">
+              <li><strong><code>86.9%</code> accuracy</strong> (<code>88.8%</code> adversarial recall) vs <code>60.6%</code> action-name leakage probe on <code>ledger-invariant-bench</code> (1,000 traces, seed 1337); <code>87.4%</code> on held-out 500 traces.</li>
+              <li><strong>Domain split:</strong> <code>100.0%</code> on SCADA invariants; <code>82.2%</code> on 7-digit treasury arithmetic (drops to <code>69.2%</code> within 1–2% of thresholds).</li>
+              <li><strong>Error disclosure:</strong> an initial run that hit <code>100%</code> via action-name leakage was caught by the leakage probe, documented, and discarded; all 63 test errors are published with their inputs.</li>
+            </ul>
+            <div class="limits-box">
+              <strong>Not claimed:</strong> Synthetic data only. Does not replace deterministic rules where rules are already written (the rule oracle scores <code>100%</code> by construction).
+            </div>
+            <div class="card-links">
+              <a href="https://github.com/ayokocrj/verifiable-execution-harness" target="_blank" rel="noopener noreferrer">Repository &rarr;</a>
+              <a href="https://huggingface.co/ayokalabs/ledger-invariant-10m" target="_blank" rel="noopener noreferrer">Model card (Hugging Face) &rarr;</a>
+            </div>
+          </article>
+
+          <!-- Project 3: ledger-invariant-35m -->
+          <article class="project-card">
+            <div class="project-meta">
+              <span class="badge">Open Code &middot; CC BY-NC-SA 4.0 Weights</span>
+              <span class="meta-text">PyTorch From Scratch &middot; 33.5M Transformer</span>
+            </div>
+            <h3><a href="https://github.com/ayokocrj/ledger-invariant-35m" target="_blank" rel="noopener noreferrer">ledger-invariant-35m</a></h3>
+            <p class="project-question">
+              Can a 33.5M-parameter decoder trained from scratch localize accounting-identity violations in SEC filings?
+            </p>
+            <p>
+              Trained from scratch on 11,761 clean public SEC 10-K/10-Q filings (split strictly by company CIK so test companies
+              are never seen during training) with deterministic harness labels. Reads structured US GAAP facts as text and
+              outputs <code>OK</code> or <code>VIOLATION &lt;invariant&gt; &lt;line&gt;</code>.
+            </p>
+            <ul class="metrics-list">
+              <li><strong><code>79.9%</code> verdict accuracy</strong> (<code>95% CI [79.1%, 80.7%]</code>) vs <code>76.7%</code> surface probe (paired McNemar <code>&chi;&sup2; = 78.55, p = 7.78e-19</code>).</li>
+              <li><strong><code>57.9%</code> line localization</strong> (<code>[56.5%, 59.3%]</code>) vs <code>4.2%</code> chance; <code>56.7%</code> exact invariant-type + line match.</li>
+              <li><strong><code>7.1%</code> false positive rate</strong> on clean filings (vs <code>0.0%</code> deterministic rules on structured text).</li>
+            </ul>
+            <div class="limits-box">
+              <strong>Not claimed:</strong> Corruptions are synthetic injections declared everywhere; no claim about real filing errors or misconduct; not evaluated on IFRS or raw PDF extraction.
+            </div>
+            <div class="card-links">
+              <a href="https://github.com/ayokocrj/ledger-invariant-35m" target="_blank" rel="noopener noreferrer">Repository &rarr;</a>
+              <a href="https://huggingface.co/ayokalabs/ledger-invariant-35m" target="_blank" rel="noopener noreferrer">Model card (Hugging Face) &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="method" class="section section-tinted">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Engineering &amp; Audit Standards</p>
+          <h2>How this work is built</h2>
+        </div>
+        <div class="principles-grid">
+          <div class="principle">
+            <span class="principle-num">01</span>
+            <h3>Reproducible by default</h3>
+            <p>Pinned upstream commits, fixed seeds, zero API keys required, and strict respect for third-party data and license boundaries.</p>
+          </div>
+          <div class="principle">
+            <span class="principle-num">02</span>
+            <h3>Uncertainty &amp; controls</h3>
+            <p>Point estimates are paired with confidence intervals, leakage probes, paired bootstraps, McNemar tests, and placebo baselines.</p>
+          </div>
+          <div class="principle">
+            <span class="principle-num">03</span>
+            <h3>Planted-failure unit tests</h3>
+            <p>Small synthetic CSV fixtures with known bias or threshold locks verify the code &mdash; and are never presented as empirical findings.</p>
+          </div>
+          <div class="principle">
+            <span class="principle-num">04</span>
+            <h3>Full error disclosure</h3>
+            <p>Every repository states what is <em>not</em> claimed, documents limitations up front, and publishes discarded or failing runs honestly.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="background" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Background</p>
+          <h2>Research, evaluation &amp; education</h2>
+        </div>
+        <div class="timeline">
+          <div class="timeline-row">
+            <div class="timeline-when">2026 &ndash; 2028</div>
+            <div class="timeline-what">
+              <h3>University of Oxford &mdash; MSc in Artificial Intelligence for Business</h3>
+              <p>Kellogg College; joint programme of Sa&iuml;d Business School &amp; Department of Computer Science. Coursework covers LLMs, Knowledge Graphs, ML Security &amp; Privacy, and AI Governance (modular format). Completed the Oxford Undergraduate Advanced Diploma in IT Systems Analysis &amp; Design (2026, First-Class Distinction, 72.6%).</p>
+            </div>
+          </div>
+          <div class="timeline-row">
+            <div class="timeline-when">2026 &ndash; Present</div>
+            <div class="timeline-what">
+              <h3>Independent Open-Source AI Researcher &middot; Ayoka Labs</h3>
+              <p>Building open auditing utilities (<code>shortlist-audit</code>), verifiable execution harnesses, and compact from-scratch verifiers with public weights, reproducible eval harnesses, and explicit limitation records.</p>
+            </div>
+          </div>
+          <div class="timeline-row">
+            <div class="timeline-when">2025 &ndash; 2026</div>
+            <div class="timeline-what">
+              <h3>Technical Advisor, LLM Evaluation &amp; Alignment &middot; AfterQuery (YC W25)</h3>
+              <p>Led expert-in-the-loop validation of financial extraction and reasoning models across complex filings, designing reproducible ground-truth datasets, deterministic numerical checks, and risk evaluation rubrics.</p>
+            </div>
+          </div>
+          <div class="timeline-row">
+            <div class="timeline-when">2022 &ndash; 2025</div>
+            <div class="timeline-what">
+              <h3>Founder (Moat.ai) &amp; Technical Due Diligence</h3>
+              <p>Built an end-to-end LLM code-generation pipeline (Station F, 2024&ndash;2025) and conducted technical due diligence on 25+ early-stage software ventures across six funds (2022&ndash;2024), verifying technical claims against primary product and filing evidence.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack-line">
+          <strong>Core stack:</strong>
+          Python &middot; TypeScript &middot; SQL (PostgreSQL) &middot; PyTorch (from-scratch training &amp; ablations) &middot;
+          Statistical evaluation (paired bootstrap, McNemar, Wilson CI, F0.5) &middot; Git &middot; Linux &middot;
+          French (native), English (fluent).
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-tinted">
+      <div class="container contact-inner">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2>Open to collaboration &amp; public-interest auditing work</h2>
+          <p class="section-intro">
+            Questions about reproducing any benchmark, opening an issue on a repository, or discussing auditing standards for automated selection systems are always welcome.
+          </p>
+        </div>
+        <ul class="contact-list">
+          <li><span>Email</span> <a href="mailto:roland.obamngoo@cs.ox.ac.uk">roland.obamngoo@cs.ox.ac.uk</a></li>
+          <li><span>GitHub</span> <a href="https://github.com/ayokocrj" target="_blank" rel="noopener noreferrer">github.com/ayokocrj</a></li>
+          <li><span>Hugging Face</span> <a href="https://huggingface.co/ayokalabs" target="_blank" rel="noopener noreferrer">huggingface.co/ayokalabs</a></li>
+          <li><span>LinkedIn</span> <a href="https://www.linkedin.com/in/carylobam" target="_blank" rel="noopener noreferrer">linkedin.com/in/carylobam</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Roland-Caryl Jr Obam Ngo'o &middot; MIT License</p>
+      <p>Static HTML &amp; CSS &middot; Zero cookies &middot; Zero trackers &middot; Zero third-party scripts</p>
+    </div>
+  </footer>
+</body>
+</html>
